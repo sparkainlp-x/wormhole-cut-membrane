@@ -1,0 +1,289 @@
+{
+  "version": "0.9.0",
+  "claims": {
+    "P1": true,
+    "P2": true,
+    "P3": true,
+    "P4": true,
+    "P5": true,
+    "P6": true,
+    "G1": true,
+    "G2": true
+  },
+  "score": "8/8",
+  "system": {
+    "n": 48,
+    "kappa": 1.0,
+    "w_a": 0.55,
+    "w_b": 0.45,
+    "detuning": 0.10000000000000003,
+    "seeds": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "tone_w": 0.5,
+    "drive_amp": 0.5,
+    "thermal_sigma": 0.5,
+    "thermal_T": 400.0,
+    "thermal_tail": [
+      100.0,
+      400.0
+    ],
+    "junction_sigma_j": 0.5
+  },
+  "group_p": {
+    "10": {
+      "beat": 0.0452,
+      "nodrive": {
+        "p_near": 0.34145,
+        "p_mid": 0.4084,
+        "p_far": 0.52869,
+        "contrast": -0.18723,
+        "a_contrast": -0.18982,
+        "masym": 0.03239,
+        "near_beat_amp": 0.04494,
+        "far_beat_amp": 0.01233
+      },
+      "beat_drive": {
+        "p_near": 0.35253,
+        "p_far": 0.53099,
+        "contrast": -0.17846,
+        "near_gain": 0.01107,
+        "far_gain": 0.0023
+      },
+      "tone_drive": {
+        "p_near": 0.33869,
+        "near_gain": -0.00277
+      },
+      "jheat": {
+        "nodrive_near": 0.33998,
+        "beat_near": 0.38243,
+        "near_gain": 0.04245
+      }
+    },
+    "11": {
+      "beat": 0.04446,
+      "nodrive": {
+        "p_near": 0.33001,
+        "p_mid": 0.38882,
+        "p_far": 0.51054,
+        "contrast": -0.18053,
+        "a_contrast": -0.19077,
+        "masym": 0.049,
+        "near_beat_amp": 0.05955,
+        "far_beat_amp": 0.00715
+      },
+      "beat_drive": {
+        "p_near": 0.40975,
+        "p_far": 0.5306,
+        "contrast": -0.12086,
+        "near_gain": 0.07973,
+        "far_gain": 0.02006
+      },
+      "tone_drive": {
+        "p_near": 0.38261,
+        "near_gain": 0.0526
+      },
+      "jheat": {
+        "nodrive_near": 0.3588,
+        "beat_near": 0.39886,
+        "near_gain": 0.04005
+      }
+    },
+    "12": {
+      "beat": 0.04319,
+      "nodrive": {
+        "p_near": 0.36305,
+        "p_mid": 0.41564,
+        "p_far": 0.49879,
+        "contrast": -0.13574,
+        "a_contrast": -0.14673,
+        "masym": 0.125,
+        "near_beat_amp": 0.072,
+        "far_beat_amp": 0.01983
+      },
+      "beat_drive": {
+        "p_near": 0.40808,
+        "p_far": 0.5099,
+        "contrast": -0.10182,
+        "near_gain": 0.04504,
+        "far_gain": 0.01112
+      },
+      "tone_drive": {
+        "p_near": 0.38612,
+        "near_gain": 0.02307
+      },
+      "jheat": {
+        "nodrive_near": 0.37099,
+        "beat_near": 0.39959,
+        "near_gain": 0.02861
+      }
+    },
+    "13": {
+      "beat": 0.04388,
+      "nodrive": {
+        "p_near": 0.31303,
+        "p_mid": 0.40745,
+        "p_far": 0.51105,
+        "contrast": -0.19802,
+        "a_contrast": -0.23228,
+        "masym": 0.09385,
+        "near_beat_amp": 0.02046,
+        "far_beat_amp": 0.01776
+      },
+      "beat_drive": {
+        "p_near": 0.34791,
+        "p_far": 0.52875,
+        "contrast": -0.18084,
+        "near_gain": 0.03488,
+        "far_gain": 0.0177
+      },
+      "tone_drive": {
+        "p_near": 0.30749,
+        "near_gain": -0.00554
+      },
+      "jheat": {
+        "nodrive_near": 0.36988,
+        "beat_near": 0.37818,
+        "near_gain": 0.00831
+      }
+    },
+    "14": {
+      "beat": 0.0437,
+      "nodrive": {
+        "p_near": 0.28811,
+        "p_mid": 0.3346,
+        "p_far": 0.52358,
+        "contrast": -0.23546,
+        "a_contrast": -0.26657,
+        "masym": 0.06852,
+        "near_beat_amp": 0.03943,
+        "far_beat_amp": 0.019
+      },
+      "beat_drive": {
+        "p_near": 0.37117,
+        "p_far": 0.54907,
+        "contrast": -0.1779,
+        "near_gain": 0.08306,
+        "far_gain": 0.02549
+      },
+      "tone_drive": {
+        "p_near": 0.29144,
+        "near_gain": 0.00332
+      },
+      "jheat": {
+        "nodrive_near": 0.34275,
+        "beat_near": 0.37468,
+        "near_gain": 0.03193
+      }
+    },
+    "15": {
+      "beat": 0.04418,
+      "nodrive": {
+        "p_near": 0.34551,
+        "p_mid": 0.42311,
+        "p_far": 0.52575,
+        "contrast": -0.18023,
+        "a_contrast": -0.17793,
+        "masym": 0.04817,
+        "near_beat_amp": 0.04752,
+        "far_beat_amp": 0.00947
+      },
+      "beat_drive": {
+        "p_near": 0.40273,
+        "p_far": 0.53948,
+        "contrast": -0.13675,
+        "near_gain": 0.05722,
+        "far_gain": 0.01374
+      },
+      "tone_drive": {
+        "p_near": 0.36693,
+        "near_gain": 0.02141
+      },
+      "jheat": {
+        "nodrive_near": 0.37542,
+        "beat_near": 0.36065,
+        "near_gain": -0.01477
+      }
+    }
+  },
+  "group_g": {
+    "10": {
+      "t_max": 150.0,
+      "t_min": 204.0,
+      "dmax_d": 0.3545,
+      "dmin_d": 0.0456,
+      "dmax_throat": -0.7999,
+      "dmin_throat": -0.9531,
+      "peak_dmax": 0.12762,
+      "peak_dmin": 0.1212,
+      "peak_diff": 0.00642,
+      "peak_ratio": 1.053
+    },
+    "11": {
+      "t_max": 153.0,
+      "t_min": 209.0,
+      "dmax_d": 0.3765,
+      "dmin_d": 0.0785,
+      "dmax_throat": -0.8054,
+      "dmin_throat": -0.9602,
+      "peak_dmax": 0.12732,
+      "peak_dmin": 0.12067,
+      "peak_diff": 0.00665,
+      "peak_ratio": 1.0551
+    },
+    "12": {
+      "t_max": 159.0,
+      "t_min": 219.0,
+      "dmax_d": 0.3522,
+      "dmin_d": 0.0568,
+      "dmax_throat": -0.7925,
+      "dmin_throat": -0.9468,
+      "peak_dmax": 0.12822,
+      "peak_dmin": 0.12211,
+      "peak_diff": 0.00611,
+      "peak_ratio": 1.05
+    },
+    "13": {
+      "t_max": 155.0,
+      "t_min": 216.0,
+      "dmax_d": 0.4101,
+      "dmin_d": 0.1111,
+      "dmax_throat": -0.8195,
+      "dmin_throat": -0.986,
+      "peak_dmax": 0.12639,
+      "peak_dmin": 0.11847,
+      "peak_diff": 0.00792,
+      "peak_ratio": 1.0668
+    },
+    "14": {
+      "t_max": 159.0,
+      "t_min": 218.0,
+      "dmax_d": 0.3941,
+      "dmin_d": 0.0515,
+      "dmax_throat": -0.8501,
+      "dmin_throat": -1.0145,
+      "peak_dmax": 0.12497,
+      "peak_dmin": 0.11611,
+      "peak_diff": 0.00887,
+      "peak_ratio": 1.0764
+    },
+    "15": {
+      "t_max": 157.0,
+      "t_min": 217.0,
+      "dmax_d": 0.4096,
+      "dmin_d": 0.0561,
+      "dmax_throat": -0.8071,
+      "dmin_throat": -0.9671,
+      "peak_dmax": 0.12802,
+      "peak_dmin": 0.12149,
+      "peak_diff": 0.00653,
+      "peak_ratio": 1.0537
+    }
+  },
+  "runtime_s": 19.1
+}
