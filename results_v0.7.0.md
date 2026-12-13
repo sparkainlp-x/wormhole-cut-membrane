@@ -4,7 +4,7 @@
 
 The membrane's sound: emergent tone, binaural beat, D carrying
 the beat, resonant drive vs off-resonance vs no drive. Measured
-Dec 10, 2026. Local only — NOT pushed to GitHub.
+Dec 10, 2026. Public on GitHub.
 
 **Score: 3/8 claims PASS.** Tests: 76/76 (65 prior + 11 new).
 Runtime 126.5 s. Prereg: `prereg_v0.7.0.md` (frozen bars,

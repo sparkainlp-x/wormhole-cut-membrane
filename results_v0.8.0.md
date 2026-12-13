@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # Results — wormhole-cut-membrane v0.8.0: overall equilibrium focus
 
-The calibrator formula ported into the symmetric wormhole, sound as an option. Measured Dec 10, 2026. Local only — NOT pushed to GitHub.
+The calibrator formula ported into the symmetric wormhole, sound as an option. Measured Dec 10, 2026. Public on GitHub.
 
 **Score: 8/8 claims PASS.** Tests: see README.
 

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Run wormhole-cut-membrane v0.4.0 measurements (prereg_v0.4.0.md
 frozen bars). Writes results_v0.4.0.json and prints a summary.
-Stdlib only. Local only — do NOT push to GitHub.
+Stdlib only. Public on GitHub.
 """
 import json
 import math

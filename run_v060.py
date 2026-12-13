@@ -3,8 +3,7 @@
 """Run wormhole-cut-membrane v0.6.0 measurements (prereg_v0.6.0.md
 frozen bars). Bee superposition injected into the symmetric
 wormhole, concentrated on crystallize events. Writes
-results_v0.6.0.json and prints a summary. Stdlib only. Local only
-— do NOT push to GitHub.
+results_v0.6.0.json and prints a summary. Stdlib only. Public on GitHub.
 """
 import json
 import math

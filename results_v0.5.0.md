@@ -1,7 +1,6 @@
 # Results — wormhole-cut-membrane v0.5.0: the symmetric throat
 
-**Score: 8/8 claims PASS.** Measured Dec 10, 2026. Local only — NOT
-pushed to GitHub. Scored seeds: noiseless 0–5, detection 40000–40255
+**Score: 8/8 claims PASS.** Measured Dec 10, 2026. Public on GitHub. Scored seeds: noiseless 0–5, detection 40000–40255
 (S = 256). All numbers measured unless tagged otherwise. Full numbers
 in `results_v0.5.0.json`.
 

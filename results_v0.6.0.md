@@ -4,7 +4,7 @@
 
 Bee superposition injected into the symmetric wormhole,
 concentrated on crystallize events. Measured Dec 10, 2026.
-Local only — NOT pushed to GitHub.
+Public on GitHub.
 
 **Score: 8/8 claims PASS.** Tests: 56/56 (48 prior + 8 new).
 Runtime 21.1 s. Prereg: `prereg_v0.6.0.md` (frozen bars, written

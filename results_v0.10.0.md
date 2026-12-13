@@ -4,7 +4,7 @@
 
 Phase at the throat: the phase gate x width 1/2/4/8, and the
 sustained drive's phase (Delta) on the crystal. Measured
-Dec 10, 2026. Local only — NOT pushed to GitHub.
+Dec 10, 2026. Public on GitHub.
 
 **Score: 9/9 claims PASS.** Tests: 92/92 (84 prior + 8 new).
 Runtime 41.3 s. Prereg: `prereg_v0.10.0.md` (full analysis +

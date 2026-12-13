@@ -5,8 +5,7 @@
 twist: noiseless amplification and saturation ceiling over
 widths 1/2/4/8, plus S_needed(sigma_j = 0.5, 1.0) at S = 256
 with bootstrap verification. Writes results_v0.11.0.json and
-prints a summary. Stdlib only. Local only — do NOT push to
-GitHub.
+prints a summary. Stdlib only. Public on GitHub.
 """
 import json
 import math

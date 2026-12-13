@@ -1,4 +1,4 @@
-# wormhole-cut-membrane v0.11.0
+# wormhole-cut-membrane v0.13.0
 
 Classical toy simulation: cut-and-reglue surgery ("wormhole" throat) on
 phase-oscillator membranes, higher-dimensional crystallization cells,
@@ -15,29 +15,35 @@ and two EXTERNAL observers with complementary limited views.
 `results_v0.5.0.md`). Measured Dec 10, 2026.
 **Score v0.6.0 (bee superposition in the symmetric throat,
 crystallize events): 8/8 claims PASS** (see
-`results_v0.6.0.md`). Measured Dec 10, 2026. Local only — NOT
-pushed to GitHub.
+`results_v0.6.0.md`). Measured Dec 10, 2026. Public on GitHub.
 **Score v0.7.0 (the membrane's sound — emergent tone,
 binaural beat, D carrying the beat, resonant drive): 3/8
 claims PASS** (see `results_v0.7.0.md`). Measured Dec 10,
-2026. Local only — NOT pushed to GitHub.
+2026. Public on GitHub.
 **Score v0.8.0 (overall equilibrium focus — the calibrator
 formula ported into the membrane, sound as an option): 8/8
 claims PASS** (see `results_v0.8.0.md`). Measured Dec 10,
-2026. Local only — NOT pushed to GitHub.
+2026. Public on GitHub.
 **Score v0.9.0 (sound crystallization patterns — the spatial
 order field, the throat frustration zone, phase-gated
 transmission): 8/8 claims PASS** (see `results_v0.9.0.md`).
-Measured Dec 10, 2026. Local only — NOT pushed to GitHub.
+Measured Dec 10, 2026. Public on GitHub.
 **Score v0.10.0 (phase at the throat — the phase gate x width,
 the sustained drive's phase on the crystal): 9/9 claims PASS**
-(see `results_v0.10.0.md`). Measured Dec 10, 2026. Local only
-— NOT pushed to GitHub.
+(see `results_v0.10.0.md`). Measured Dec 10, 2026. Public on GitHub.
 **Score v0.11.0 (throat-width sweep at the twist — noiseless
 amplification and saturation ceiling over widths 1/2/4/8,
 S_needed(sigma_j) at S = 256 with bootstrap verification):
 8/8 claims PASS** (see `results_v0.11.0.md`). Measured Dec 10,
-2026. Local only — NOT pushed to GitHub.
+2026. Public on GitHub.
+**Score v0.12.0 (the gate-size law — gate difference vs throat
+phase gap across widths 1/2/4/6/8, detuning arm at fixed width):
+6/8 claims PASS** (see `results_v0.12.0.md`). Measured Dec 11,
+2026. Public on GitHub.
+**Score v0.13.0 (predicting the failure-mode seeds — pre-gate
+classification of the w2 mislabel/detonate tail, detuning
+boundary): 8/8 claims PASS** (see `results_v0.13.0.md`).
+Measured Dec 12, 2026. Public on GitHub.
 Repo: https://github.com/sparkainlp-x/wormhole-cut-membrane
 
 ## Files
@@ -223,11 +229,47 @@ Repo: https://github.com/sparkainlp-x/wormhole-cut-membrane
   1.4039).
 - `results_v0.11.0.md` — v0.11.0 measured numbers and verdicts.
 - `results_v0.11.0.json` — v0.11.0 full measured numbers.
+- `prereg_v0.12.0.md` — v0.12.0 claims + frozen bars (the
+  gate-size law; pilots on seeds 0-5 documented before freezing —
+  detuning > 0.10 unlocks chaos at every width, matched-gap sign
+  split between w2 and w4; scored on fresh seeds 36-47,
+  robustness 48-59).
+- `gate_law.py` — v0.12.0 module: gate generalized over width
+  (incl. new width 6) and detuning (reproduces phase.gate_width
+  exactly at detuning 0.10, widths 1/2/4/8), gap/swing
+  definitions, Pearson/Spearman/OLS law statistics.
+- `run_v120.py` — runs all v0.12.0 measurements, writes
+  `results_v0.12.0.json` (deterministic re-run byte-identical;
+  `--seeds 48-59 --out /tmp/...` for the robustness block).
+- `test_gate_law.py` — 10 tests, pytest, deterministic (width-6
+  sites, exact v0.10.0 reproduction, beat match, gap definitions,
+  detuning moves gap down, Spearman ties, OLS, law stats).
+- `results_v0.12.0.md` — v0.12.0 measured numbers and verdicts.
+- `results_v0.12.0.json` — v0.12.0 full measured numbers.
+- `prereg_v0.13.0.md` — v0.13.0 claims + frozen bars (predicting
+  the failure-mode seeds; pilot on the 30 already-measured
+  v0.10.0/v0.12.0 cells documented before freezing; scored on
+  fresh seeds 60-155, fit/test split by seed, robustness
+  200-247).
+- `failure_predict.py` — v0.13.0 module: w2 gate cell with
+  pre-kick predictors (gap, beat, realized detuning, swing,
+  early gap, D amplitude, ring order, extremum time/sharpness,
+  coherence), frozen failure label, Mann-Whitney AUC, composite
+  score, threshold metrics.
+- `run_v130.py` — runs all v0.13.0 measurements, writes
+  `results_v0.13.0.json` (deterministic re-run byte-identical;
+  `--robust --out /tmp/...` for the robustness block).
+- `test_failure_predict.py` — 8 tests, pytest, deterministic
+  (exact gate_law reproduction, frozen label bands, predictor
+  presence, AUC ties, swing atypicality, composite, threshold
+  metrics).
+- `results_v0.13.0.md` — v0.13.0 measured numbers and verdicts.
+- `results_v0.13.0.json` — v0.13.0 full measured numbers.
 
 ## Run
 
 ```sh
-python3 -m pytest test_wormhole.py test_junction_heat.py test_independent_noise.py test_detection.py test_symmetric.py test_bee_superposition.py test_equilibrium.py test_sound.py test_pattern.py test_phase.py test_twist_width.py -q
+python3 -m pytest test_wormhole.py test_junction_heat.py test_independent_noise.py test_detection.py test_symmetric.py test_bee_superposition.py test_equilibrium.py test_sound.py test_pattern.py test_phase.py test_twist_width.py test_gate_law.py test_failure_predict.py -q
 python3 run.py
 python3 run_v020.py
 python3 run_v030.py
@@ -239,10 +281,12 @@ python3 run_v080.py
 python3 run_v090.py
 python3 run_v100.py
 python3 run_v110.py
+python3 run_v120.py
+python3 run_v130.py
 ```
 
 (Note: prior versions document Python 3.11; this VM has 3.12 only.
-The package is stdlib-only and the full suite passes 99/99 on 3.12.)
+The package is stdlib-only and the full suite passes 117/117.)
 
 ## Headline findings (measured)
 
@@ -570,6 +614,52 @@ v0.11.0 (throat-width sweep at the twist):
   widths 2 and 4 (S_needed 501 / 473 vs the straight 647 /
   715). Bimodality is per-seed, not per-width: the same
   three seeds saturate at every width.
+
+v0.12.0 (the gate-size law):
+
+- **Within a width, gate size tracks the throat phase gap;
+  across widths, the gap does not explain the sign — 6/8 claims
+  PASS.** At matched gap (~0.37-0.41, moved by detuning at
+  fixed width) the w2 gate is positive (+0.00199) and the w4
+  gate is negative (-0.00152), on both seed blocks (L6). The
+  width-4 reversal is a channel-structure effect, not a
+  gap-size effect.
+- **The w4 reversed law is the tightest in the arc:** rho
+  -0.937, slope -0.0193, 12/12 negative; it decays smoothly
+  through w6 (-0.00025, 12/12 negative) to the w8 death
+  (mean |diff| 4e-6, 12/12 yield) — no flip back (L3/L4/L5).
+- **The all-seeds w2 law FAILED (L1, L7, both seed blocks).**
+  The typical seed obeys it tightly (11/12 scored seeds: rho
+  +0.991, slope +0.0345; 10/12 robustness: rho +0.903, slope
+  +0.0418), but ~1-2 seeds in 12 at detuning 0.10 mislabel
+  the beat extrema or detonate (seed 36 diff -0.066; seed 57
+  diff -2.529), and means/OLS over all seeds do not survive
+  them. At detuning <= 0.075 no w2 cell explodes (48/48 small
+  positive, within-cell rho +0.83..+0.99). The honest law is
+  conditional, with a seed-level failure mode whose rate grows
+  with detuning.
+
+v0.13.0 (predicting the failure-mode seeds):
+
+- **The failure seeds are predictable before the gate is
+  measured — 8/8 claims PASS.** Throat gap at the D-max kick
+  above the pilot-frozen 1.04 rad classifies failure with no
+  errors on 96 fresh scored seeds (AUC 1.000 test half, recall
+  and precision 10/10) and 48 robustness seeds (5/5). Across
+  pilot + scored + robustness (174 cells, 26 failures) the
+  threshold has never misclassified a seed.
+- **The omega draw nearly decides it alone:** realized
+  detuning AUC 0.955 (test) / 1.000 (robustness); beat 0.966,
+  swing atypicality 1.000, composite 0.971. One mechanism read
+  nine ways — high-realized-detuning draws reach the kick with
+  the throat misaligned past ~1.04 rad. Near-throat coherence
+  does not predict (AUC ~0.4).
+- **The conditional law becomes a screened law:** on
+  gap <= 1.04 seeds rho(diff, gap) = +0.966, slope +0.048
+  (n = 79). Failure rate at detuning 0.10 is 17/96 = 0.177;
+  the detuning window is bounded both sides — clean 0/48 at
+  0.075, total failure 48/48 at 0.125, and a locking
+  (non-yield) tail 6/48 at 0.050.
 
 ## Honest limits
 

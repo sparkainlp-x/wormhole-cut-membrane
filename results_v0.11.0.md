@@ -5,7 +5,7 @@
 Throat-width sweep at the twist: noiseless amplification and
 saturation ceiling over widths 1/2/4/8, plus S_needed(sigma_j
 = 0.5, 1.0) at S = 256 with bootstrap verification. Measured
-Dec 10, 2026. Local only — NOT pushed to GitHub.
+Dec 10, 2026. Public on GitHub.
 
 **Score: 8/8 claims PASS.** Tests: 99/99 (92 prior + 7 new).
 Runtime 64.2 s. Prereg: `prereg_v0.11.0.md` (frozen bars,

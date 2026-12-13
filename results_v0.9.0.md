@@ -4,7 +4,7 @@
 
 Sound crystallization patterns: does sound shape WHERE and
 HOW the membrane crystallizes -- a pattern, not an average?
-Measured Dec 10, 2026. Local only — NOT pushed to GitHub.
+Measured Dec 10, 2026. Public on GitHub.
 
 **Score: 8/8 claims PASS.** Tests: 84/84 (76 prior + 8 new).
 Runtime 19.1 s. Prereg: `prereg_v0.9.0.md` (frozen bars,

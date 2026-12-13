@@ -4,7 +4,7 @@
 (prereg_v0.10.0.md frozen bars). Phase at the throat: the phase
 gate x width 1/2/4/8, and the sustained drive's phase (Delta)
 on the crystal. Writes results_v0.10.0.json and prints a
-summary. Stdlib only. Local only -- do NOT push to GitHub.
+summary. Stdlib only. Public on GitHub.
 """
 import json
 import math

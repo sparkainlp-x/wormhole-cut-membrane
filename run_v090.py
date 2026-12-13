@@ -5,7 +5,7 @@
 patterns: does sound shape WHERE and HOW the membrane
 crystallizes -- a spatial pattern, not an average?
 Writes results_v0.9.0.json and prints a summary.
-Stdlib only. Local only -- do NOT push to GitHub.
+Stdlib only. Public on GitHub.
 """
 import json
 import math

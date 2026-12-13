@@ -4,7 +4,7 @@
 frozen bars). The membrane's sound: emergent tone, binaural
 beat, D carrying the beat, resonant drive vs off-resonance vs
 no drive. Writes results_v0.7.0.json and prints a summary.
-Stdlib only. Local only -- do NOT push to GitHub.
+Stdlib only. Public on GitHub.
 """
 import json
 import math

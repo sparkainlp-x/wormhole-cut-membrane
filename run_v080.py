@@ -4,7 +4,7 @@
 focus. The calibrator formula ported into the membrane, sound as
 an option. Frozen D* and omega_b tables are from Phase 1
 (prereg_v0.8.0.md); bars are frozen there too. No bar moves after
-this run. Local only — NOT pushed.
+this run. Public on GitHub.
 
 Usage: python3 run_v080.py  (writes results_v0.8.0.json/.md)
 """
@@ -195,7 +195,7 @@ def main():
     lines.append("")
     lines.append("The calibrator formula ported into the symmetric "
                  "wormhole, sound as an option. Measured Dec 10, "
-                 "2026. Local only — NOT pushed to GitHub.")
+                 "2026. Public on GitHub.")
     lines.append("")
     lines.append("**Score: %s claims PASS.** Tests: see README."
                  % res["score"])
