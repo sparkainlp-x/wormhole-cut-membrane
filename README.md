@@ -1,4 +1,4 @@
-# wormhole-cut-membrane v0.14.0
+# wormhole-cut-membrane v0.15.0
 
 Classical toy simulation: cut-and-reglue surgery ("wormhole" throat) on
 phase-oscillator membranes, higher-dimensional crystallization cells,
@@ -49,6 +49,13 @@ fine gap bins at n = 1200, w4 atypicality classifier):
 6/8 claims PASS** (see `results_v0.14.0.md`). T2/T3 FAIL:
 the 1.04 transition is graded over [1.02,1.04), not a step;
 12 misclassifications, all amplified-side. Measured Dec 13,
+2026. Local only — NOT pushed to GitHub.
+**Score v0.15.0 (detonation floor + second-stage
+classification — sublabel split at n = 2000, amplified
+boundary shape): 7/8 claims PASS** (see
+`results_v0.15.0.md`). S1 FAIL: the detonation floor is
+not clean — 5/1789 cells below gap 1.09 detonate; gap
+separates the modes at test AUC 0.9976. Measured Dec 13,
 2026. Local only — NOT pushed to GitHub.
 Repo: https://github.com/sparkainlp-x/wormhole-cut-membrane
 
@@ -289,11 +296,27 @@ Repo: https://github.com/sparkainlp-x/wormhole-cut-membrane
   estimation, Spearman, Wilson).
 - `results_v0.14.0.md` — v0.14.0 measured numbers and verdicts.
 - `results_v0.14.0.json` — v0.14.0 full measured numbers.
+- `prereg_v0.15.0.md` — v0.15.0 claims + frozen bars
+  (detonation floor + second-stage classification;
+  falsification criteria in advance; pilot = v0.14.0 Arm A
+  cells; scored seeds 5001-7000, robustness 7001-7800).
+- `second_stage.py` — v0.15.0 module: failure-class
+  selection, frozen-direction predictor scores, logistic
+  boundary fit (IRLS) + bootstrap CI, sublabel rate bins.
+  The 1.04 / 1.09 bounds are never re-fit.
+- `run_v150.py` — runs all v0.15.0 measurements, writes
+  `results_v0.15.0.json` (deterministic re-run byte-identical;
+  `--robust --out /tmp/...` for the robustness block).
+- `test_second_stage.py` — 7 tests, pytest, deterministic
+  (failure-class selection, frozen directions, logistic
+  recovery, bootstrap CI, rate bins, frozen bounds).
+- `results_v0.15.0.md` — v0.15.0 measured numbers and verdicts.
+- `results_v0.15.0.json` — v0.15.0 full measured numbers.
 
 ## Run
 
 ```sh
-python3 -m pytest test_wormhole.py test_junction_heat.py test_independent_noise.py test_detection.py test_symmetric.py test_bee_superposition.py test_equilibrium.py test_sound.py test_pattern.py test_phase.py test_twist_width.py test_gate_law.py test_failure_predict.py test_threshold_screen.py -q
+python3 -m pytest test_wormhole.py test_junction_heat.py test_independent_noise.py test_detection.py test_symmetric.py test_bee_superposition.py test_equilibrium.py test_sound.py test_pattern.py test_phase.py test_twist_width.py test_gate_law.py test_failure_predict.py test_threshold_screen.py test_second_stage.py -q
 python3 run.py
 python3 run_v020.py
 python3 run_v030.py
@@ -308,10 +331,11 @@ python3 run_v110.py
 python3 run_v120.py
 python3 run_v130.py
 python3 run_v140.py
+python3 run_v150.py
 ```
 
 (Note: prior versions document Python 3.11; this VM has 3.12 only.
-The package is stdlib-only and the full suite passes 127/127.)
+The package is stdlib-only and the full suite passes 134/134.)
 
 ## Headline findings (measured)
 
@@ -707,6 +731,25 @@ v0.14.0 (near-threshold resolution + width-4 screen):
   at gap ~0.52 that the 12-seed pilot could not see.
 - Robustness blocks replicate the same 6/8, including both
   FAILs, the graded bin, and the w4 tail.
+
+v0.15.0 (detonation floor + second-stage classification):
+
+- **The modes separate; the floor does not — 7/8 claims
+  PASS, S1 FAIL as frozen.** Within the failure class
+  (gap > 1.04, n = 328), gap separates amplified from
+  detonating out-of-sample at test AUC 0.9976 (AUPRC
+  0.997, null 0.50/0.51); swing 0.9686, realized detuning
+  0.8296, coherence null on the scored block (0.5147;
+  robustness 0.7302 — not robust). The amplified boundary
+  is logistic: midpoint 1.0264 (CI [1.0228, 1.0306]),
+  10-90% width 0.0259.
+- **Detonation is a rate law, not a floor.** 5/1789 cells
+  below the frozen 1.09 bound detonate (four deeply;
+  minimum negative gap 0.978), robustness adds a sixth.
+  Rate by gap: ~0.3% below 1.09, 0.152 at [1.10,1.12),
+  0.886 at [1.12,1.14), 1.000 above 1.14; dominance
+  151/156 = 0.968 at gap >= 1.12. The pilot's clean floor
+  was small-sample luck at a ~0.3% tail rate.
 
 ## Honest limits
 
