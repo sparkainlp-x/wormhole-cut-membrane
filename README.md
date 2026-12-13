@@ -1,4 +1,4 @@
-# wormhole-cut-membrane v0.13.0
+# wormhole-cut-membrane v0.14.0
 
 Classical toy simulation: cut-and-reglue surgery ("wormhole" throat) on
 phase-oscillator membranes, higher-dimensional crystallization cells,
@@ -44,6 +44,12 @@ phase gap across widths 1/2/4/6/8, detuning arm at fixed width):
 classification of the w2 mislabel/detonate tail, detuning
 boundary): 8/8 claims PASS** (see `results_v0.13.0.md`).
 Measured Dec 12, 2026. Public on GitHub.
+**Score v0.14.0 (near-threshold resolution + width-4 screen —
+fine gap bins at n = 1200, w4 atypicality classifier):
+6/8 claims PASS** (see `results_v0.14.0.md`). T2/T3 FAIL:
+the 1.04 transition is graded over [1.02,1.04), not a step;
+12 misclassifications, all amplified-side. Measured Dec 13,
+2026. Local only — NOT pushed to GitHub.
 Repo: https://github.com/sparkainlp-x/wormhole-cut-membrane
 
 ## Files
@@ -265,11 +271,29 @@ Repo: https://github.com/sparkainlp-x/wormhole-cut-membrane
   metrics).
 - `results_v0.13.0.md` — v0.13.0 measured numbers and verdicts.
 - `results_v0.13.0.json` — v0.13.0 full measured numbers.
+- `prereg_v0.14.0.md` — v0.14.0 claims + frozen bars
+  (near-threshold resolution + width-4 screen; falsification
+  criteria in advance; seed 300 timing probe disclosed and
+  excluded; Arm A seeds 301-1500, Arm B 2001-2192,
+  robustness 3001-3400 / 4001-4096).
+- `threshold_screen.py` — v0.14.0 module: gap bins aligned
+  to 1.04, transition width, AUPRC, label-shuffled nulls,
+  w4 failure-analog/atypical labels, fit-half threshold
+  estimation. The 1.04 rule is never re-fit.
+- `run_v140.py` — runs all v0.14.0 measurements, writes
+  `results_v0.14.0.json` (deterministic re-run byte-identical;
+  `--robust --out /tmp/...` for the robustness blocks).
+- `test_threshold_screen.py` — 10 tests, pytest,
+  deterministic (AUPRC, shuffled null, transition width
+  step/graded, bin alignment, w4 labels, threshold
+  estimation, Spearman, Wilson).
+- `results_v0.14.0.md` — v0.14.0 measured numbers and verdicts.
+- `results_v0.14.0.json` — v0.14.0 full measured numbers.
 
 ## Run
 
 ```sh
-python3 -m pytest test_wormhole.py test_junction_heat.py test_independent_noise.py test_detection.py test_symmetric.py test_bee_superposition.py test_equilibrium.py test_sound.py test_pattern.py test_phase.py test_twist_width.py test_gate_law.py test_failure_predict.py -q
+python3 -m pytest test_wormhole.py test_junction_heat.py test_independent_noise.py test_detection.py test_symmetric.py test_bee_superposition.py test_equilibrium.py test_sound.py test_pattern.py test_phase.py test_twist_width.py test_gate_law.py test_failure_predict.py test_threshold_screen.py -q
 python3 run.py
 python3 run_v020.py
 python3 run_v030.py
@@ -283,10 +307,11 @@ python3 run_v100.py
 python3 run_v110.py
 python3 run_v120.py
 python3 run_v130.py
+python3 run_v140.py
 ```
 
 (Note: prior versions document Python 3.11; this VM has 3.12 only.
-The package is stdlib-only and the full suite passes 117/117.)
+The package is stdlib-only and the full suite passes 127/127.)
 
 ## Headline findings (measured)
 
@@ -660,6 +685,28 @@ v0.13.0 (predicting the failure-mode seeds):
   the detuning window is bounded both sides — clean 0/48 at
   0.075, total failure 48/48 at 0.125, and a locking
   (non-yield) tail 6/48 at 0.050.
+
+v0.14.0 (near-threshold resolution + width-4 screen):
+
+- **1.04 is not a sharp boundary — 6/8 claims PASS, T2/T3
+  FAIL as frozen.** At 1200 fresh w2 seeds the transition is
+  graded over gap [1.02,1.04) (failure rate 0.562, 9/16);
+  the frozen rule misclassifies 12 seeds, every one on the
+  amplified label edge (diff just over 0.020); recall 0.949,
+  precision 0.995. The v0.13.0 exactness was small-sample
+  sparsity. Gap as a ranking screen stays near-perfect:
+  AUC 0.9996, AUPRC 0.998 (shuffled null 0.50 / 0.18), and
+  detonating failures keep a clean gap floor (none below
+  1.095).
+- **Width 4 has its own screen — and a detonation tail.**
+  Atypicality (diff <= -0.004) is gap-screenable on the w4
+  scale: fit threshold 0.5088, test AUC 0.995, AUPRC 0.967,
+  recall 0.80 / precision 0.889. The constant 1.04 does not
+  transfer (w4 gaps 0.357..0.562); the screen concept does.
+  Failure-analog rate 4/192 = 0.021 — rare w4 detonations
+  at gap ~0.52 that the 12-seed pilot could not see.
+- Robustness blocks replicate the same 6/8, including both
+  FAILs, the graded bin, and the w4 tail.
 
 ## Honest limits
 
