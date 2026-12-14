@@ -1,4 +1,4 @@
-# wormhole-cut-membrane v0.15.0
+# wormhole-cut-membrane v0.16.0
 
 Classical toy simulation: cut-and-reglue surgery ("wormhole" throat) on
 phase-oscillator membranes, higher-dimensional crystallization cells,
@@ -49,14 +49,21 @@ fine gap bins at n = 1200, w4 atypicality classifier):
 6/8 claims PASS** (see `results_v0.14.0.md`). T2/T3 FAIL:
 the 1.04 transition is graded over [1.02,1.04), not a step;
 12 misclassifications, all amplified-side. Measured Dec 13,
-2026. Local only — NOT pushed to GitHub.
+2026. Public on GitHub.
 **Score v0.15.0 (detonation floor + second-stage
 classification — sublabel split at n = 2000, amplified
 boundary shape): 7/8 claims PASS** (see
 `results_v0.15.0.md`). S1 FAIL: the detonation floor is
 not clean — 5/1789 cells below gap 1.09 detonate; gap
 separates the modes at test AUC 0.9976. Measured Dec 13,
-2026. Local only — NOT pushed to GitHub.
+2026. Public on GitHub.
+**Score v0.16.0 (sub-floor detonation tail + detuning
+dependence of the gap scales): 3/8 claims PASS** (see
+`results_v0.16.0.md`). Tail signature is bridge-channel
+disagreement (AUC(-coh_max) 0.967 in-window); pilot swing
+signal died; gap scales detuning-invariant on the high
+side, low side degenerate. Measured Dec 13, 2026. Local
+only — NOT pushed to GitHub.
 Repo: https://github.com/sparkainlp-x/wormhole-cut-membrane
 
 ## Files
@@ -750,6 +757,24 @@ v0.15.0 (detonation floor + second-stage classification):
   0.886 at [1.12,1.14), 1.000 above 1.14; dominance
   151/156 = 0.968 at gap >= 1.12. The pilot's clean floor
   was small-sample luck at a ~0.3% tail rate.
+
+v0.16.0 (sub-floor tail + detuning-dependence of scales):
+
+- **3/8 claims PASS; the FAILs are the information.** The
+  tail replicates (5 detonators in 310 window cells, rate
+  0.0161) and its fixed-gap signature is bridge-channel
+  disagreement: AUC(-coh_max) = 0.967 in-window, AUPRC
+  0.214 vs prevalence 0.0161. The pilot's swing signal
+  (AUC 0.954) died on fresh seeds (0.470), the composite
+  built on it fails its AUPRC bar, and gap is not spent
+  inside the window (AUC 0.916).
+- **Gap scales are detuning-invariant on the high side.**
+  Detuning 0.10 -> 0.11 moves failure rate 0.17 -> 0.71
+  while M_amp (1.0264 -> 1.0274), M_det (1.1184 ->
+  1.1183) and separation move by <= 0.001. At detuning
+  0.09 the transition region empties (9 failures/1000),
+  so low-side scale claims fail by estimator degeneracy,
+  not by measured shift.
 
 ## Honest limits
 
